@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: user-service
+  
+  # H2 R2DBC for local development
+  r2dbc:
+    url: r2dbc:h2:mem:///userdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: 
+  
+  # H2 console
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  # Disable Flyway for H2
+  flyway:
+    enabled: false
+  
+  # Disable Kafka for local
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+  # Initialize schema
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8081
+
+# JWT Configuration
+app:
+  jwt:
+    secret: mySecretKeyForJWTTokenGenerationThatIsAtLeast256BitsLong!!
+    expiration: 86400000
+
+# Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: INFO
+    com.todoapp: DEBUG
+    org.springframework.r2dbc: DEBUG

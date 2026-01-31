@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: user-service
+  profiles:
+    active: dev
+  
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/todoapp_users
+    username: userservice
+    password: userpass
+    pool:
+      initial-size: 10
+      max-size: 50
+      max-idle-time: 30m
+  
+  flyway:
+    url: jdbc:postgresql://localhost:5432/todoapp_users
+    user: userservice
+    password: userpass
+    baseline-on-migrate: true
+  
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+
+kafka:
+  topic:
+    user-events: user-events
+
+server:
+  port: 8081
+  compression:
+    enabled: true
+  http2:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus,info
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.todoapp: DEBUG
+    org.springframework.data.r2dbc: DEBUG
+
+app:
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:3001
+    allowed-methods: GET,POST,PUT,DELETE,PATCH,OPTIONS
+    allowed-headers: "*"
+    allow-credentials: true
+  jwt:
+    secret: your-256-bit-secret-key-change-this-in-production-environment
+    expiration: 86400000 # 24 hours in milliseconds
